@@ -1,9 +1,10 @@
 {
   "name": "ai-docs-kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Scaffold and maintain AI agent guidance (AGENTS.md + docs/ai) consistently across projects.",
   "private": true,
   "type": "module",
+  "kitSource": "github:bagasriatmaputera/ai-docs-kit",
   "bin": {
     "ai-docs": "bin/ai-docs.js"
   },

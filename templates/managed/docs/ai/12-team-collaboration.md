@@ -84,16 +84,17 @@ Some files in `docs/ai` are managed by ai-docs-kit and are listed with `"kind": 
 
 - Do not put project-specific facts in managed files. Put them in `docs/ai/project-config.md`, the owned files, or a domain guide.
 - To improve a managed rule for every project, propose the change to the ai-docs-kit repository instead of editing it locally.
-- `npx ai-docs update` replaces only managed files that are unchanged since the kit wrote them; a locally edited managed file is kept and reported. `npx ai-docs check` warns about such edits.
+- `<kit>` in this guidance is the pinned command stored as `kit.command` in `docs/ai/project-config.md`; never run a bare `npx ai-docs`.
+- `<kit> update` replaces only managed files that are unchanged since the kit wrote them; a locally edited managed file is kept and reported. `<kit> check` warns about such edits.
 
 ## Guidance Changelog Workflow
 
 - Keep current domain and rule guidance updated in the same task. Fragments record changes; they do not replace canonical guidance.
 - Add one Markdown fragment per meaningful task under `docs/ai/changes/`. Do not edit `docs/ai/changelog.md` or another task's fragment on a feature branch.
-- Create a fragment with `npx ai-docs change <domain-slug> "Short title"`. Replace its TODO line with concise bullets describing the change and the relevant repository paths before committing; `npx ai-docs check` fails while a TODO remains. Do not include secrets or local machine details.
+- Create a fragment with `<kit> change <domain-slug> "Short title"`. Replace its TODO line with concise bullets describing the change and the relevant repository paths before committing; `<kit> check` fails while a TODO remains. Do not include secrets or local machine details.
 - Fragment format: filename `YYYY-MM-DD-<domain-slug>-<8-hex-id>.md`, heading `## YYYY-MM-DD - Short title`, a blank line, then summary bullets. Prefer backticked repository paths over relative links so references stay valid after collection.
 - Collection into `docs/ai/changelog.md` is a manual step run by one designated maintainer on an up-to-date integration branch, during a release or weekly integration, with no concurrent edits in that checkout. Feature branches never collect.
-- `npx ai-docs collect` previews the pending entries without changing anything. After reviewing the preview, `npx ai-docs collect --write` inserts them newest first below the changelog title, keeps every byte of the older history, and only then removes the exact collected fragments. Commit the changelog and the fragment removals together.
+- `<kit> collect` previews the pending entries without changing anything. After reviewing the preview, `<kit> collect --write` inserts them newest first below the changelog title, keeps every byte of the older history, and only then removes the exact collected fragments. Commit the changelog and the fragment removals together.
 - Each collected entry carries an ID and content digest marker. A rerun after an interruption skips recorded entries and finishes the cleanup; a recorded fragment whose content changed is rejected. Correct collected history with a new fragment.
 - Collection holds `docs/ai/.changelog-collect.lock` while it runs. If a crash leaves it behind, confirm no collection is running before deleting it.
 - Do not use union merge or discard one side of a changelog conflict.

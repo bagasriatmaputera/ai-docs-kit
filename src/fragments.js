@@ -25,7 +25,7 @@ export function readFragments(root) {
 export function validateFragment(name, body) {
   const match = name.match(FRAGMENT_NAME);
   if (!match || Number.isNaN(Date.parse(`${match[1]}T00:00:00Z`))) {
-    return ['file name must be YYYY-MM-DD-<slug>-<8-hex-id>.md (use `npx ai-docs change`)'];
+    return ['file name must be YYYY-MM-DD-<slug>-<8-hex-id>.md (create fragments with the kit \`change\` command)'];
   }
 
   const problems = [];

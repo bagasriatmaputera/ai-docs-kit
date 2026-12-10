@@ -6,7 +6,7 @@ How {{projectName}} is structured and how a request flows through it. Stack: {{s
 
 One line per main folder and what belongs in it.
 
-> Pending: filled during onboarding (`npx ai-docs onboard`).
+> Pending: filled during onboarding (`<kit> onboard`).
 
 ## Request Flow
 

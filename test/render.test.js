@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { parseArgs } from '../src/args.js';
 import { composeAgents, END_MARKER, START_MARKER } from '../src/agents.js';
 import { listFiles } from '../src/files.js';
-import { TEMPLATES_DIR } from '../src/paths.js';
+import { KIT_ROOT, TEMPLATES_DIR } from '../src/paths.js';
 import { render, toYaml } from '../src/render.js';
 
 test('render replaces known variables and rejects unknown ones', () => {
@@ -23,6 +23,15 @@ test('managed templates contain no placeholders, so they can be copied verbatim'
     assert.doesNotMatch(readFileSync(join(TEMPLATES_DIR, 'managed', path), 'utf8'), /\{\{/, path);
   }
   assert.doesNotMatch(readFileSync(join(TEMPLATES_DIR, 'agents', 'managed-block.md'), 'utf8'), /\{\{/);
+});
+
+test('no template or source tells anyone to run a bare `npx ai-docs <command>`', () => {
+  const bare = /npx ai-docs (?:init|onboard|prompt|new-domain|change|check|update|collect)\b/;
+  for (const dir of ['templates', 'src']) {
+    for (const path of listFiles(join(KIT_ROOT, dir))) {
+      assert.doesNotMatch(readFileSync(join(KIT_ROOT, dir, path), 'utf8'), bare, `${dir}/${path}`);
+    }
+  }
 });
 
 test('composeAgents creates, replaces, merges, and refuses broken markers', () => {

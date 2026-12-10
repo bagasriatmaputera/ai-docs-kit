@@ -1,3 +1,4 @@
+import { kitCommand } from './paths.js';
 import { bullets, toYaml } from './render.js';
 
 export const DEFAULT_REPORT_FORMAT = 'New Update / Issue / Fixed';
@@ -8,6 +9,7 @@ export function defaultAnswers(preset, { name, description }) {
   return {
     preset: preset.id,
     claude: true,
+    kit: { command: kitCommand() },
     project: { name, description: description ?? '' },
     language: { docs: 'en', triggers: ['en', 'id'] },
     sourceOfTruth: [...preset.sourceOfTruth],
@@ -42,6 +44,7 @@ export function projectConfig(answers) {
 export function templateVars(answers, presetLabel, date) {
   const notConfigured = '(not configured; set it in docs/ai/project-config.md)';
   return {
+    kitCommand: answers.kit?.command || kitCommand(),
     projectName: answers.project.name,
     projectDescription: answers.project.description || 'Pending: one sentence on what this project does and for whom.',
     stackLabel: presetLabel,

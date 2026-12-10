@@ -77,9 +77,10 @@ export async function init(flags = {}, { log = console.log, asker = null } = {})
     log('');
     log('Next steps:');
     log('  1. Review AGENTS.md and docs/ai/project-config.md.');
-    log('  2. Run `npx ai-docs onboard` and paste the prompt into your AI agent to fill the Pending sections.');
-    log('  3. Review the agent\'s changes and run `npx ai-docs check`, then commit AGENTS.md, CLAUDE.md, docs/ai, and .ai-docs.json.');
-    log('  4. Add `npx ai-docs check` to CI (see examples/ in the ai-docs-kit repository).');
+    const kit = answers.kit.command;
+    log(`  2. Run \`${kit} onboard\` and paste the prompt into your AI agent to fill the Pending sections.`);
+    log(`  3. Review the agent's changes and run \`${kit} check\`, then commit AGENTS.md, CLAUDE.md, docs/ai, and .ai-docs.json.`);
+    log(`  4. Add \`${kit} check\` to CI (see examples/ in the ai-docs-kit repository).`);
     return { root, answers, plan, written: true, manifest };
   } finally {
     if (prompter && !asker) prompter.close();

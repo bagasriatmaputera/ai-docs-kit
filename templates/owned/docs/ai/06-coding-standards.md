@@ -10,7 +10,7 @@ Conventions for code in {{projectName}}. The short, enforceable rules are also l
 
 Where new controllers, services, models, views, and tests go, and how they are named.
 
-> Pending: filled during onboarding (`npx ai-docs onboard`).
+> Pending: filled during onboarding (`<kit> onboard`).
 
 ## Database And Models
 

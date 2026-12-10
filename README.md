@@ -14,7 +14,7 @@ Jalankan dari root project yang ingin dipasangi panduan:
 
 ```bash
 # dari repo internal (tanpa publish ke npm)
-npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 init
+npx github:bagasriatmaputera/ai-docs-kit#v0.3.1 init
 
 # atau dari salinan lokal
 node D:/Dev/ai-docs-kit/bin/ai-docs.js init
@@ -36,9 +36,9 @@ node D:/Dev/ai-docs-kit/bin/ai-docs.js init
 
 Alur pertama kali di project baru:
 
-1. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 init`, lalu jawab pertanyaannya.
+1. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.1 init`, lalu jawab pertanyaannya.
 2. Review `AGENTS.md` dan `docs/ai/project-config.md`.
-3. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 onboard`, lalu tempel prompt-nya ke Claude Code / Codex.
+3. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.1 onboard`, lalu tempel prompt-nya ke Claude Code / Codex.
 4. Review hasil isian AI, jalankan `check`, lalu commit `AGENTS.md`, `CLAUDE.md`, `docs/ai`, dan `.ai-docs.json`.
 5. Pasang `check` di CI (lihat bagian berikut).
 6. Kerja seperti biasa. Untuk modul penting: `prompt study-domain --domain <nama>`.
@@ -90,7 +90,7 @@ Nilai batas dibaca dari blok YAML di `docs/ai/project-config.md`. Jika file itu 
 - GitLab: tambahkan job dari [examples/gitlab-ci.yml](examples/gitlab-ci.yml).
 - Lokal (opsional): [examples/pre-commit.sh](examples/pre-commit.sh) sebagai git hook.
 
-Contoh-contoh tersebut sudah menunjuk ke `bagasriatmaputera/ai-docs-kit#v0.3.0`. Naikkan tag hanya setelah versi barunya diuji. Jika repo kit privat, contoh-contoh tersebut memakai token read-only (`AI_DOCS_KIT_TOKEN`).
+Contoh-contoh tersebut sudah menunjuk ke `bagasriatmaputera/ai-docs-kit#v0.3.1`. Naikkan tag hanya setelah versi barunya diuji. Jika repo kit privat, contoh-contoh tersebut memakai token read-only (`AI_DOCS_KIT_TOKEN`).
 
 Untuk project lama dengan dokumentasi besar, mulai tanpa `--strict`. Turunkan error `size` bertahap lewat pemangkasan (`prompt prune`), atau longgarkan sementara batasnya di `project-config.md`.
 
@@ -109,7 +109,9 @@ File managed tidak memuat nilai khusus project. Nilai seperti perintah test, are
 - File managed yang sudah ada dipertahankan, kecuali memakai `--force`.
 - `AGENTS.md` lama tanpa penanda tetap utuh; blok managed ditambahkan di atasnya.
 
-`.ai-docs.json` mencatat versi kit, preset, jawaban init, dan jenis setiap file. Catatan ini menjadi dasar perintah `update` nanti.
+Di dalam panduan, perintah kit ditulis sebagai `<kit>`, misalnya `<kit> check`. Nilainya diambil dari `kit.command` di `project-config.md`, yang diisi `init` dengan perintah yang di-pin ke versinya (`npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.1`). Jangan memakai `npx ai-docs` begitu saja: di project yang tidak memasang kit, npx akan mencari paket bernama `ai-docs` di registry npm publik, yang bukan kit ini. `update` menaikkan tag di `kit.command` secara otomatis.
+
+`.ai-docs.json` mencatat versi kit, preset, jawaban init, dan jenis setiap file. Catatan ini menjadi dasar perintah `update`.
 
 ## Struktur repo
 

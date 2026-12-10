@@ -8,7 +8,7 @@ What {{projectName}} is, who uses it, and which major modules it has. Keep it un
 
 ## Users And Roles
 
-> Pending: filled during onboarding (`npx ai-docs onboard`).
+> Pending: filled during onboarding (`<kit> onboard`).
 
 ## Major Modules
 

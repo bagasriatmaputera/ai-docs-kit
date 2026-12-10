@@ -110,7 +110,7 @@ For a non-trivial cohesive module:
 
 1. Trace its routes and its primary controller, service, model, view, command, and test entry points.
 2. Verify business rules, permissions, source-of-truth data, lifecycle transitions, integrations, and operational or compatibility risks against current code, migrations, and focused tests.
-3. Create the guide with `npx ai-docs new-domain <domain>` (it copies `docs/ai/domains/_template.md` and adds the routing row to `docs/ai/00-start-here.md`), or update the existing guide. Fill it as the canonical guide, including a `Last verified` date and focused verification pointers.
+3. Create the guide with `<kit> new-domain <domain>` (`<kit>` is `kit.command` in `docs/ai/project-config.md`; it copies `docs/ai/domains/_template.md` and adds the routing row to `docs/ai/00-start-here.md`), or update the existing guide. Fill it as the canonical guide, including a `Last verified` date and focused verification pointers.
 4. Leave only concise pointers in broad maps or rule files where details would otherwise be duplicated.
 5. Record the documentation change as a unique fragment in `docs/ai/changes/`.
 

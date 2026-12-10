@@ -11,5 +11,5 @@ fi
 if [ -n "$AI_DOCS_KIT" ]; then
   node "$AI_DOCS_KIT/bin/ai-docs.js" check
 else
-  npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.0 check
+  npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.1 check
 fi

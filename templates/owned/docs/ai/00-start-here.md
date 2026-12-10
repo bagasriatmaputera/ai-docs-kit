@@ -12,7 +12,7 @@ Keep this file under the router Size Limit: one line per row, no explanations. D
 - Stack: {{stackLabel}}
 - Main folders:
 
-> Pending: main folders are filled during onboarding (`npx ai-docs onboard`).
+> Pending: main folders are filled during onboarding (`<kit> onboard`).
 
 ## Task Routing Table
 
@@ -22,7 +22,7 @@ Read only the rows that match the task.
 
 One row per domain guide: `<module name>, <routes or keywords>: docs/ai/domains/<domain>.md`.
 
-> Pending: no domain guides yet. Rows are added by `npx ai-docs new-domain <name>` when a module is studied (`npx ai-docs prompt study-domain --domain <name>`).
+> Pending: no domain guides yet. Rows are added by `<kit> new-domain <name>` when a module is studied (`<kit> prompt study-domain --domain <name>`).
 
 ### Topics
 

@@ -9,6 +9,7 @@ This file belongs to {{projectName}}: edit it freely; kit updates never overwrit
 
 ## Field Reference
 
+- `kit.command`: the pinned command that runs ai-docs-kit; the guidance writes it as `<kit>` (for example `<kit> check`). `<kit> update` moves its version tag forward. Never replace it with a bare `npx ai-docs`, which resolves to an unrelated npm package.
 - `sourceOfTruth`: resolution order when docs and implementation disagree.
 - `commands.lint` / `commands.static` / `commands.test` / `commands.testSingle`: verification commands. `{files}` and `{file}` are placeholders for the changed files or one test file. An empty value means the step does not apply.
 - `architectureRules`: short coding rules every change follows (expanded in `06-coding-standards.md`).
@@ -19,4 +20,4 @@ This file belongs to {{projectName}}: edit it freely; kit updates never overwrit
 - `commit.scopeStrategy`: `route-prefix`, `folder`, `package`, or `manual`; `commit.scopeSource` is where routes or modules are declared; `commit.scopes` lists allowed scopes for `manual`.
 - `report.format`: the update report that follows the suggested commits.
 - `language.docs` / `language.triggers`: language of the guidance, and languages accepted for trigger phrases.
-- `check`: settings for `npx ai-docs check`: `pathRoots` and `extensions` decide which backticked paths are verified; `routerMaxKB`, `maxFileKB`, and `domainMaxKB` are the Size Limits; `staleDays` is when a domain guide's `Last verified` date becomes stale; `domainRequiredHeadings` are the headings every domain guide must keep.
+- `check`: settings for the kit's `check` command: `pathRoots` and `extensions` decide which backticked paths are verified; `routerMaxKB`, `maxFileKB`, and `domainMaxKB` are the Size Limits; `staleDays` is when a domain guide's `Last verified` date becomes stale; `domainRequiredHeadings` are the headings every domain guide must keep.

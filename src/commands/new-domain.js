@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { UserError } from '../errors.js';
 import { readText, writeText } from '../files.js';
-import { TEMPLATES_DIR } from '../paths.js';
+import { projectKitCommand } from '../kit-command.js';
+import { kitCommand, TEMPLATES_DIR } from '../paths.js';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ROUTER = 'docs/ai/00-start-here.md';
@@ -21,7 +22,7 @@ export function newDomain(slug, flags = {}, { log = console.log } = {}) {
 
   const root = resolve(flags.dir ?? process.cwd());
   if (!existsSync(join(root, 'docs', 'ai'))) {
-    throw new UserError(`No docs/ai folder in ${root}. Run \`npx ai-docs init\` first.`);
+    throw new UserError(`No docs/ai folder in ${root}. Run \`${kitCommand()} init\` first.`);
   }
 
   const guidePath = `docs/ai/domains/${slug}.md`;
@@ -54,7 +55,7 @@ export function newDomain(slug, flags = {}, { log = console.log } = {}) {
 
   log('');
   log('Next: let your agent study the module and fill the guide:');
-  log(`  npx ai-docs prompt study-domain --domain ${slug}`);
+  log(`  ${projectKitCommand(root)} prompt study-domain --domain ${slug}`);
   return { path: guidePath, row, routed: added !== null };
 }
 

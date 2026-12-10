@@ -1,5 +1,5 @@
 # Copy to .github/workflows/ai-docs.yml in each project.
-# Pinned to the v0.3.0 tag of bagasriatmaputera/ai-docs-kit; raise the tag only after testing a new release.
+# Pinned to the v0.3.1 tag of bagasriatmaputera/ai-docs-kit; raise the tag only after testing a new release.
 # If ai-docs-kit is a private repository, create a read-only token with access to it, store it as
 # the AI_DOCS_KIT_TOKEN secret, and keep the "Allow private kit" step; otherwise delete that step.
 name: AI docs
@@ -26,4 +26,4 @@ jobs:
         run: git config --global url."https://x-access-token:${{ secrets.AI_DOCS_KIT_TOKEN }}@github.com/".insteadOf "https://github.com/"
 
       - name: Check AI guidance
-        run: npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.0 check
+        run: npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.1 check

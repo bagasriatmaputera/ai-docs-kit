@@ -18,6 +18,8 @@ The default is simple: read enough guidance to avoid mistakes, then move to the 
 
 Project-specific values (commands, high-risk areas, protected invariants, size limits) are in `docs/ai/project-config.md`.
 
+`<kit>` in this guidance means the pinned command stored as `kit.command` in `docs/ai/project-config.md`. Never run a bare `npx ai-docs`; it is not this kit.
+
 ## Core Rule
 
 Do not read every `docs/ai` file by default.
@@ -149,7 +151,7 @@ When splitting, keep a concise index in the original file, move content by domai
 
 ## Pruning Cadence
 
-Guidance that only grows eventually stops being read. `npx ai-docs check` (also run in CI) catches oversized files, broken pointers, and stale domain guides as they happen. On a regular cadence (monthly or per release), one maintainer also asks an agent (`npx ai-docs prompt prune`) to:
+Guidance that only grows eventually stops being read. `<kit> check` (also run in CI) catches oversized files, broken pointers, and stale domain guides as they happen. On a regular cadence (monthly or per release), one maintainer also asks an agent (`<kit> prompt prune`) to:
 
 1. merge rules that appear in more than one file into their single canonical location
 2. remove rules for code that no longer exists, after verifying against the repository

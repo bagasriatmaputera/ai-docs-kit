@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { kitCommand } from '../src/paths.js';
 import { test } from 'node:test';
 import { change } from '../src/commands/change.js';
 import { init } from '../src/commands/init.js';
@@ -23,7 +24,13 @@ test('prompt fills the project name and requires a domain for study-domain', asy
   const dir = tempProject(t);
   await init({ dir, yes: true, preset: 'node', name: 'shop' }, silent);
 
-  assert.match(prompt('onboard', { dir }, silent), /\(shop\)/);
+  const onboard = prompt('onboard', { dir }, silent);
+  assert.match(onboard, /\(shop\)/);
+  assert.ok(onboard.includes(`${kitCommand()} change ai "Onboard AI guidance"`), 'prompts use the pinned kit command');
+
+  const configPath = join(dir, 'docs/ai/project-config.md');
+  writeFileSync(configPath, readFileSync(configPath, 'utf8').replace(kitCommand(), 'node ../kit/bin/ai-docs.js'));
+  assert.ok(prompt('onboard', { dir }, silent).includes('node ../kit/bin/ai-docs.js check'), 'prompts follow a customized kit.command');
   assert.match(prompt('study-domain', { dir, domain: 'orders' }, silent), /docs\/ai\/domains\/orders\.md/);
   assert.throws(() => prompt('study-domain', { dir }, silent), /--domain/);
   assert.throws(() => prompt('nope', { dir }, silent), /Unknown prompt/);
@@ -31,6 +38,7 @@ test('prompt fills the project name and requires a domain for study-domain', asy
 
 test('prompt and change require an initialized project', (t) => {
   const dir = tempProject(t);
-  assert.throws(() => prompt('onboard', { dir }, silent), /ai-docs init/);
-  assert.throws(() => change('ai', 'x', { dir }, silent), /ai-docs init/);
+  const runInit = new RegExp(`Run \`${kitCommand().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} init\` first`);
+  assert.throws(() => prompt('onboard', { dir }, silent), runInit);
+  assert.throws(() => change('ai', 'x', { dir }, silent), runInit);
 });

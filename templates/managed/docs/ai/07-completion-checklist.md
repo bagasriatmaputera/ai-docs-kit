@@ -24,7 +24,7 @@ Project-specific values referenced below (commands, architecture rules, protecte
 - If business logic changed, was the owning domain guide or `docs/ai/03-business-rules.md` updated?
 - If feature ownership became clearer, was the routing table in `docs/ai/00-start-here.md` or `docs/ai/04-feature-map.md` updated?
 - Was a unique fragment added in `docs/ai/changes/` for meaningful guidance changes, without editing the central changelog on a feature branch?
-- If guidance changed, does `npx ai-docs check` pass? It verifies repository paths and links, the Size Limits in `docs/ai/08-knowledge-capture.md`, domain guide headings and `Last verified` dates, and changelog fragments. Fix its errors in the same task.
+- If guidance changed, does `<kit> check` pass (`<kit>` is `kit.command` in `docs/ai/project-config.md`)? It verifies repository paths and links, the Size Limits in `docs/ai/08-knowledge-capture.md`, domain guide headings and `Last verified` dates, and changelog fragments. Fix its errors in the same task.
 
 ## Code Quality
 

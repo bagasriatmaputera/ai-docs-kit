@@ -5,7 +5,7 @@ import { defaultAnswers, templateVars } from '../config.js';
 import { UserError } from '../errors.js';
 import { listFiles, readManifest, readText, sha256, writeText } from '../files.js';
 import { changesBetween, compareVersions, majorOf } from '../kit-changelog.js';
-import { KIT_VERSION, MANIFEST_NAME, TEMPLATES_DIR } from '../paths.js';
+import { KIT_SOURCE, KIT_VERSION, kitCommand, MANIFEST_NAME, TEMPLATES_DIR } from '../paths.js';
 import { getPreset, loadPresets } from '../presets.js';
 import { deepMerge, loadProjectConfig, missingKeys, PROJECT_CONFIG_PATH } from '../project-config.js';
 import { render } from '../render.js';
@@ -21,7 +21,7 @@ export function update(flags = {}, { log = console.log } = {}) {
   const root = resolve(flags.dir ?? process.cwd());
   const manifest = readManifest(root);
   if (!manifest) {
-    throw new UserError(`No ${MANIFEST_NAME} in ${root}. Run \`npx ai-docs init\` first.`);
+    throw new UserError(`No ${MANIFEST_NAME} in ${root}. Run \`${kitCommand()} init\` first.`);
   }
 
   const installed = manifest.kitVersion ?? '0.0.0';
@@ -38,10 +38,13 @@ export function update(flags = {}, { log = console.log } = {}) {
   const date = new Date().toISOString().slice(0, 10);
   const vars = templateVars(answers, preset.label, date);
 
+  const projectConfig = loadProjectConfig(root);
+  const kitItem = planKitCommand(root, projectConfig);
   const plan = [
     ...planManaged(root, manifest, Boolean(flags.force)),
     planAgents(root, manifest, vars, Boolean(flags.force)),
     ...planOwned(root, manifest, answers, vars),
+    ...(kitItem ? [kitItem] : []),
   ];
 
   const changes = changesBetween(installed, KIT_VERSION);
@@ -61,8 +64,9 @@ export function update(flags = {}, { log = console.log } = {}) {
     log(`  ${item.action.padEnd(10)} ${item.path}${item.note ? `  (${item.note})` : ''}`);
   }
 
-  const { raw, defaults } = loadProjectConfig(root);
-  const newKeys = raw && defaults ? missingKeys(defaults, raw) : [];
+  const { raw, defaults } = projectConfig;
+  // kit.command is handled by planKitCommand, so it is not reported as an unset key.
+  const newKeys = raw && defaults ? missingKeys(defaults, raw).filter((key) => key !== 'kit' && !key.startsWith('kit.')) : [];
   if (newKeys.length) {
     log('');
     log(`info: ${PROJECT_CONFIG_PATH} does not set ${newKeys.join(', ')}; defaults apply. Add them there to customize.`);
@@ -81,11 +85,12 @@ export function update(flags = {}, { log = console.log } = {}) {
     if (item.record === null) delete files[item.path];
     else if (item.record) files[item.path] = item.record;
   }
-  const next = { ...manifest, kitVersion: KIT_VERSION, updatedAt: date, files };
+  const nextAnswers = kitItem?.kitCommand ? { ...manifest.answers, kit: { command: kitItem.kitCommand } } : manifest.answers;
+  const next = { ...manifest, kitVersion: KIT_VERSION, updatedAt: date, answers: nextAnswers, files };
   writeText(join(root, MANIFEST_NAME), `${JSON.stringify(next, null, 2)}\n`);
 
   log('');
-  log(`Updated to ${KIT_VERSION}. Review the diff, run \`npx ai-docs check\`, then commit.`);
+  log(`Updated to ${KIT_VERSION}. Review the diff, run \`${kitCommand()} check\`, then commit.`);
   if (conflicts.length) {
     log(`${conflicts.length} locally edited file(s) were kept. Move project-specific rules to ${PROJECT_CONFIG_PATH} or an owned file, then re-run with --force to take the kit version.`);
   }
@@ -151,6 +156,45 @@ function planAgents(root, manifest, vars, force) {
     return { path, action: 'update', note, content: composeAgents(existing, block, '').content, record };
   }
   return { path, action: 'kept', note: 'managed block edited locally; --force takes the kit version', content: null, record: previous };
+}
+
+/**
+ * Keep `kit.command` in project-config.md pointing at this kit version. This is the one targeted
+ * edit `update` makes to that owned file: only the kit.command line changes, and a customized
+ * command (another source or form) is left alone and reported.
+ */
+function planKitCommand(root, { raw }) {
+  const path = PROJECT_CONFIG_PATH;
+  const text = readText(join(root, path));
+  const wanted = kitCommand();
+  if (text === null) return null;
+  if (!raw) {
+    return { path, action: 'notice', note: `could not read its yaml block; set kit.command to "${wanted}" yourself`, content: null };
+  }
+
+  const current = raw.kit?.command;
+  if (current === wanted) return null;
+
+  if (current === undefined || current === null || current === '') {
+    const block = text.match(/```ya?ml\r?\n/);
+    const insertAt = block.index + block[0].length;
+    const lines = raw.kit === undefined ? `kit:\n  command: ${JSON.stringify(wanted)}\n` : null;
+    if (lines === null) {
+      return { path, action: 'notice', note: `kit.command is empty; set it to "${wanted}" yourself`, content: null };
+    }
+    return { path, action: 'update', note: 'added kit.command', content: text.slice(0, insertAt) + lines + text.slice(insertAt), kitCommand: wanted };
+  }
+
+  const pinned = new RegExp(`^npx --yes ${escapeRegex(KIT_SOURCE)}#v\\d+\\.\\d+\\.\\d+$`);
+  const quoted = JSON.stringify(current);
+  if (typeof current !== 'string' || !pinned.test(current) || text.split(quoted).length !== 2) {
+    return { path, action: 'notice', note: `kit.command is customized; this kit expects "${wanted}"`, content: null };
+  }
+  return { path, action: 'update', note: `kit.command ${current.split('#')[1]} -> v${KIT_VERSION}`, content: text.replace(quoted, JSON.stringify(wanted)), kitCommand: wanted };
+}
+
+function escapeRegex(text) {
+  return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function planOwned(root, manifest, answers, vars) {

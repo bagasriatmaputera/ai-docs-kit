@@ -6,7 +6,7 @@ Conventions for building and changing pages in {{projectName}}.
 
 Which UI framework, component library, and class naming convention new UI uses.
 
-> Pending: filled during onboarding (`npx ai-docs onboard`).
+> Pending: filled during onboarding (`<kit> onboard`).
 
 ## Page Patterns
 

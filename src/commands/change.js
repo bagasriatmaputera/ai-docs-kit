@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { UserError } from '../errors.js';
+import { kitCommand } from '../paths.js';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -16,7 +17,7 @@ export function change(slug, title, flags = {}, { log = console.log, now = new D
 
   const root = resolve(flags.dir ?? process.cwd());
   if (!existsSync(join(root, 'docs', 'ai'))) {
-    throw new UserError(`No docs/ai folder in ${root}. Run \`npx ai-docs init\` first.`);
+    throw new UserError(`No docs/ai folder in ${root}. Run \`${kitCommand()} init\` first.`);
   }
 
   const date = now.toISOString().slice(0, 10);

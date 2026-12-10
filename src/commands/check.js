@@ -4,6 +4,7 @@ import { END_MARKER, START_MARKER } from '../agents.js';
 import { UserError } from '../errors.js';
 import { listFiles, readText, sha256 } from '../files.js';
 import { readFragments } from '../fragments.js';
+import { kitCommand } from '../paths.js';
 import { loadProjectConfig } from '../project-config.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -15,7 +16,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export function check(flags = {}, { log = console.log, today = new Date() } = {}) {
   const root = resolve(flags.dir ?? process.cwd());
   if (!existsSync(join(root, 'docs', 'ai'))) {
-    throw new UserError(`No docs/ai folder in ${root}. Run \`npx ai-docs init\` first.`);
+    throw new UserError(`No docs/ai folder in ${root}. Run \`${kitCommand()} init\` first.`);
   }
 
   const { config, manifest, notes } = loadProjectConfig(root);
@@ -36,7 +37,8 @@ export function check(flags = {}, { log = console.log, today = new Date() } = {}
   }
 
   checkFragments(root, add);
-  checkManaged(root, manifest, add);
+  const kit = typeof config.kit?.command === 'string' && config.kit.command.trim() ? config.kit.command.trim() : kitCommand();
+  checkManaged(root, manifest, kit, add);
 
   const errors = problems.filter((problem) => problem.level === 'error').length;
   const warnings = problems.length - errors;
@@ -45,7 +47,7 @@ export function check(flags = {}, { log = console.log, today = new Date() } = {}
   if (flags.json) {
     log(JSON.stringify({ root, files: docs.length, errors, warnings, failed, problems, pending, notes }, null, 2));
   } else {
-    report({ docs, problems, pending, notes, errors, warnings, failed, strict: Boolean(flags.strict) }, log);
+    report({ docs, problems, pending, notes, errors, warnings, failed, strict: Boolean(flags.strict), kit }, log);
   }
   return { problems, files: docs, pending, notes, failed };
 }
@@ -151,12 +153,12 @@ function checkFragments(root, add) {
   }
 }
 
-function checkManaged(root, manifest, add) {
+function checkManaged(root, manifest, kit, add) {
   for (const [file, record] of Object.entries(manifest?.files ?? {})) {
     if (record.source !== 'kit') continue;
     const text = readText(join(root, file));
     if (text === null) {
-      add('warning', 'managed', file, 'kit-managed file is missing; re-run `ai-docs init --force` to restore it');
+      add('warning', 'managed', file, `kit-managed file is missing; run \`${kit} update\` to restore it`);
       continue;
     }
 
@@ -177,7 +179,7 @@ function checkManaged(root, manifest, add) {
   }
 }
 
-function report({ docs, problems, pending, notes, errors, warnings, failed, strict }, log) {
+function report({ docs, problems, pending, notes, errors, warnings, failed, strict, kit }, log) {
   for (const note of notes) log(`note: ${note}`);
 
   const order = { error: 0, warning: 1 };
@@ -189,7 +191,7 @@ function report({ docs, problems, pending, notes, errors, warnings, failed, stri
 
   if (pending.length) {
     const total = pending.reduce((sum, item) => sum + item.count, 0);
-    log(`info: ${total} "Pending" section(s) in ${pending.length} file(s); run \`npx ai-docs onboard\` to fill them.`);
+    log(`info: ${total} "Pending" section(s) in ${pending.length} file(s); run \`${kit} onboard\` to fill them.`);
   }
 
   log('');

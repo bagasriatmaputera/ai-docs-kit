@@ -7,7 +7,7 @@ import { check } from '../src/commands/check.js';
 import { init } from '../src/commands/init.js';
 import { update } from '../src/commands/update.js';
 import { sha256 } from '../src/files.js';
-import { KIT_VERSION, TEMPLATES_DIR } from '../src/paths.js';
+import { KIT_SOURCE, KIT_VERSION, TEMPLATES_DIR } from '../src/paths.js';
 import { silent, tempProject } from './helpers.js';
 
 const read = (dir, path) => readFileSync(join(dir, path), 'utf8');
@@ -91,6 +91,34 @@ test('update --force takes the kit version of locally edited files; --dry-run wr
   update({ dir, force: true }, silent);
   assert.equal(read(dir, 'docs/ai/11-testing-policy.md'), read(TEMPLATES_DIR, 'managed/docs/ai/11-testing-policy.md'));
   assert.deepEqual(check({ dir }, silent).problems.filter((problem) => problem.rule === 'managed'), []);
+});
+
+test('update moves a pinned kit.command forward, adds a missing one, and leaves a custom one', async (t) => {
+  const configPath = (dir) => join(dir, 'docs/ai/project-config.md');
+  const current = `npx --yes ${KIT_SOURCE}#v${KIT_VERSION}`;
+
+  const pinned = await olderProject(t);
+  writeFileSync(configPath(pinned), read(pinned, 'docs/ai/project-config.md').replace(current, `npx --yes ${KIT_SOURCE}#v0.3.0`));
+  const before = read(pinned, 'docs/ai/project-config.md');
+  let item = update({ dir: pinned }, silent).plan.find((entry) => entry.path === 'docs/ai/project-config.md');
+  assert.equal(item.action, 'update');
+  assert.equal(read(pinned, 'docs/ai/project-config.md'), before.replace(`#v0.3.0`, `#v${KIT_VERSION}`));
+  assert.equal(manifestOf(pinned).answers.kit.command, current);
+
+  const missing = await olderProject(t);
+  writeFileSync(configPath(missing), read(missing, 'docs/ai/project-config.md').replace(/^kit:\n {2}command: .*\n/m, ''));
+  item = update({ dir: missing }, silent).plan.find((entry) => entry.path === 'docs/ai/project-config.md');
+  assert.equal(item.note, 'added kit.command');
+  assert.match(read(missing, 'docs/ai/project-config.md'), new RegExp(`\`\`\`yaml\\nkit:\\n {2}command: "${current.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"\\nproject:`));
+
+  const custom = await olderProject(t);
+  writeFileSync(configPath(custom), read(custom, 'docs/ai/project-config.md').replace(current, 'node ../ai-docs-kit/bin/ai-docs.js'));
+  const customBefore = read(custom, 'docs/ai/project-config.md');
+  const result = update({ dir: custom }, silent);
+  item = result.plan.find((entry) => entry.path === 'docs/ai/project-config.md');
+  assert.equal(item.action, 'notice');
+  assert.equal(read(custom, 'docs/ai/project-config.md'), customBefore);
+  assert.equal(result.conflicts.length, 1, 'a custom kit.command is not counted as a file conflict');
 });
 
 test('update reports config keys the project has not set, and refuses a newer project', async (t) => {

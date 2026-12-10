@@ -3,6 +3,7 @@ import { closeSync, existsSync, openSync, readFileSync, renameSync, rmSync, unli
 import { join, resolve } from 'node:path';
 import { UserError } from '../errors.js';
 import { readFragments } from '../fragments.js';
+import { kitCommand } from '../paths.js';
 
 const CHANGELOG = 'docs/ai/changelog.md';
 const TITLE = '# AI Guidance Changelog';
@@ -18,7 +19,7 @@ export function collect(flags = {}, { log = console.log } = {}) {
   const root = resolve(flags.dir ?? process.cwd());
   const target = join(root, CHANGELOG);
   if (!existsSync(target)) {
-    throw new UserError(`${CHANGELOG} not found in ${root}. Run \`npx ai-docs init\` first.`);
+    throw new UserError(`${CHANGELOG} not found in ${root}. Run \`${kitCommand()} init\` first.`);
   }
 
   const lockPath = join(root, LOCK);

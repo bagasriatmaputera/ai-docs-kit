@@ -6,6 +6,13 @@ Versions follow semver for the templates as well as the CLI:
 - minor: new rules, prompts, presets, or commands
 - major: changed file layout or config fields that need a migration
 
+## 0.3.1 - 2026-12-10
+
+- Fix: guidance and CLI output no longer tell anyone to run a bare `npx ai-docs <command>`. In a project without the kit installed, npx resolves that name from the public npm registry, which is not this kit.
+- New config field `kit.command`, the pinned command that runs the kit (default `npx --yes github:bagasriatmaputera/ai-docs-kit#v<version>`). Managed and owned guidance refer to it as `<kit>`; prompts and CLI messages print the project's actual command.
+- `update` moves a pinned `kit.command` tag forward, adds `kit.command` to a project-config that lacks it, and leaves a customized command alone with a notice. This is the only edit `update` makes to project-config.md.
+- `package.json` records the kit source as `kitSource`.
+
 ## 0.3.0 - 2026-12-10
 
 - New `update` command: replaces only managed files unchanged since the kit wrote them, keeps locally edited ones (unless `--force`), replaces the AGENTS.md managed block while keeping project rules, creates owned templates new in this version without recreating deleted ones, reports obsolete managed files and config keys the project has not set, and prints these release notes. Refuses a project on a newer kit, and a major upgrade without `--major`.
