@@ -1,0 +1,15 @@
+{
+  "label": "CodeIgniter 4 (PHP)",
+  "commands": {
+    "lint": "php -l {files}",
+    "static": "vendor/bin/phpstan analyse {files} --level=2",
+    "test": "vendor/bin/phpunit",
+    "testSingle": "vendor/bin/phpunit {file}"
+  },
+  "sourceOfTruth": ["Database migrations and actual schema", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep controllers thin: request orchestration, permissions, and rendering only.", "Put non-trivial business logic in services under app/Services.", "Enforce permissions in the controller or service, never only by hiding UI."],
+  "testingNotes": ["Cover null results from find()/first() and empty result arrays to prevent PHP 8 TypeError at runtime."],
+  "ui": { "enabled": true, "qaWidths": [1440, 1024, 768, 390] },
+  "commit": { "scopeStrategy": "route-prefix", "scopeSource": "app/Config/Routes.php" },
+  "check": { "pathRoots": ["app", "docs", "tests", "public", "database"], "extensions": ["php", "md", "js", "css", "json"] }
+}

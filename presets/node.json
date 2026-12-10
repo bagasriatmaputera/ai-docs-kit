@@ -1,0 +1,15 @@
+{
+  "label": "Node.js / TypeScript",
+  "commands": {
+    "lint": "npm run lint",
+    "static": "npx tsc --noEmit",
+    "test": "npm test",
+    "testSingle": "npm test -- {file}"
+  },
+  "sourceOfTruth": ["Database migrations and actual schema", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep route handlers thin; put business logic in service modules.", "Validate external input at the boundary.", "Enforce authorization on the server, never only in the client."],
+  "testingNotes": ["Cover undefined and null optional fields, empty arrays, and rejected promises."],
+  "ui": { "enabled": true, "qaWidths": [1440, 1024, 768, 390] },
+  "commit": { "scopeStrategy": "folder", "scopeSource": "src" },
+  "check": { "pathRoots": ["src", "docs", "test", "tests"], "extensions": ["js", "ts", "tsx", "jsx", "md", "json"] }
+}

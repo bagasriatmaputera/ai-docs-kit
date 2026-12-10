@@ -1,0 +1,15 @@
+{
+  "label": "Flutter (Dart)",
+  "commands": {
+    "lint": "dart format --output=none --set-exit-if-changed {files}",
+    "static": "flutter analyze",
+    "test": "flutter test",
+    "testSingle": "flutter test {file}"
+  },
+  "sourceOfTruth": ["Backend API contract and its tests", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep widgets presentational; put state and business logic in the state-management layer.", "Keep API models in sync with the backend contract.", "Never rely on the client alone for authorization."],
+  "testingNotes": ["Cover null API fields, empty lists, and offline or error responses."],
+  "ui": { "enabled": true, "qaWidths": [430, 390, 360] },
+  "commit": { "scopeStrategy": "folder", "scopeSource": "lib" },
+  "check": { "pathRoots": ["lib", "docs", "test"], "extensions": ["dart", "md", "yaml", "json"] }
+}

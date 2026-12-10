@@ -1,0 +1,15 @@
+{
+  "label": "Generic (other stack)",
+  "commands": {
+    "lint": "",
+    "static": "",
+    "test": "",
+    "testSingle": ""
+  },
+  "sourceOfTruth": ["Database migrations and actual schema", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep entry points thin; put business logic in dedicated modules.", "Enforce authorization on the server, never only in the UI."],
+  "testingNotes": ["Cover null, missing, and empty optional values."],
+  "ui": { "enabled": false, "qaWidths": [] },
+  "commit": { "scopeStrategy": "manual", "scopeSource": "" },
+  "check": { "pathRoots": ["docs"], "extensions": ["md"] }
+}

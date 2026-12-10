@@ -1,0 +1,15 @@
+{
+  "label": "Python",
+  "commands": {
+    "lint": "ruff check {files}",
+    "static": "mypy {files}",
+    "test": "pytest",
+    "testSingle": "pytest {file}"
+  },
+  "sourceOfTruth": ["Database migrations and actual schema", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep views or endpoints thin; put business logic in service modules.", "Validate external input at the boundary.", "Enforce authorization on the server, never only in the client."],
+  "testingNotes": ["Cover None values, empty querysets or lists, and missing dictionary keys."],
+  "ui": { "enabled": false, "qaWidths": [] },
+  "commit": { "scopeStrategy": "folder", "scopeSource": "src" },
+  "check": { "pathRoots": ["src", "app", "docs", "tests"], "extensions": ["py", "md", "toml", "json"] }
+}

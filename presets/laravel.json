@@ -1,0 +1,15 @@
+{
+  "label": "Laravel (PHP)",
+  "commands": {
+    "lint": "php -l {files}",
+    "static": "vendor/bin/phpstan analyse {files}",
+    "test": "php artisan test",
+    "testSingle": "php artisan test {file}"
+  },
+  "sourceOfTruth": ["Database migrations and actual schema", "Tests covering the behavior", "Existing code", "docs/ai guidance", "Older changelog entries or notes"],
+  "architectureRules": ["Keep controllers thin; use Form Requests for validation.", "Put non-trivial business logic in services or actions under app/.", "Authorize with policies or gates, never only by hiding UI."],
+  "testingNotes": ["Cover null results from find()/first() and empty collections to prevent PHP 8 TypeError at runtime."],
+  "ui": { "enabled": true, "qaWidths": [1440, 1024, 768, 390] },
+  "commit": { "scopeStrategy": "route-prefix", "scopeSource": "routes/web.php" },
+  "check": { "pathRoots": ["app", "config", "database", "docs", "resources", "routes", "tests"], "extensions": ["php", "md", "js", "ts", "vue", "css", "json"] }
+}
