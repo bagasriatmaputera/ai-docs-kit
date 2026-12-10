@@ -1,5 +1,5 @@
 # Add this job to the project's .gitlab-ci.yml.
-# Replace <org> and the tag. For a private kit repository, store a read-only token as the
+# Pinned to bagasriatmaputera/ai-docs-kit#v0.3.0; raise the tag after testing. For a private kit repository, store a read-only token as the
 # AI_DOCS_KIT_TOKEN CI/CD variable; otherwise remove the git config line.
 ai-docs-check:
   image: node:22
@@ -11,4 +11,4 @@ ai-docs-check:
         - .ai-docs.json
   script:
     - git config --global url."https://x-access-token:${AI_DOCS_KIT_TOKEN}@github.com/".insteadOf "https://github.com/"
-    - npx --yes github:<org>/ai-docs-kit#v0.2.0 check
+    - npx --yes github:bagasriatmaputera/ai-docs-kit#v0.3.0 check

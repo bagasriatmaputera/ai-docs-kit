@@ -14,7 +14,7 @@ Jalankan dari root project yang ingin dipasangi panduan:
 
 ```bash
 # dari repo internal (tanpa publish ke npm)
-npx github:<org>/ai-docs-kit init
+npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 init
 
 # atau dari salinan lokal
 node D:/Dev/ai-docs-kit/bin/ai-docs.js init
@@ -36,16 +36,16 @@ node D:/Dev/ai-docs-kit/bin/ai-docs.js init
 
 Alur pertama kali di project baru:
 
-1. `npx github:<org>/ai-docs-kit init`, lalu jawab pertanyaannya.
+1. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 init`, lalu jawab pertanyaannya.
 2. Review `AGENTS.md` dan `docs/ai/project-config.md`.
-3. `npx github:<org>/ai-docs-kit onboard`, lalu tempel prompt-nya ke Claude Code / Codex.
+3. `npx github:bagasriatmaputera/ai-docs-kit#v0.3.0 onboard`, lalu tempel prompt-nya ke Claude Code / Codex.
 4. Review hasil isian AI, jalankan `check`, lalu commit `AGENTS.md`, `CLAUDE.md`, `docs/ai`, dan `.ai-docs.json`.
 5. Pasang `check` di CI (lihat bagian berikut).
 6. Kerja seperti biasa. Untuk modul penting: `prompt study-domain --domain <nama>`.
 
 ## `update`
 
-Jalankan dari root project dengan versi kit yang lebih baru, misalnya `npx github:<org>/ai-docs-kit#v0.3.0 update --dry-run`, lalu ulangi tanpa `--dry-run`.
+Jalankan dari root project dengan versi kit yang lebih baru, misalnya `npx github:bagasriatmaputera/ai-docs-kit#<tag-terbaru> update --dry-run`, lalu ulangi tanpa `--dry-run`.
 
 | Kondisi file | Hasil |
 | --- | --- |
@@ -90,7 +90,7 @@ Nilai batas dibaca dari blok YAML di `docs/ai/project-config.md`. Jika file itu 
 - GitLab: tambahkan job dari [examples/gitlab-ci.yml](examples/gitlab-ci.yml).
 - Lokal (opsional): [examples/pre-commit.sh](examples/pre-commit.sh) sebagai git hook.
 
-Ganti `<org>` dan pin tag versi yang sudah diuji. Jika repo kit privat, contoh-contoh tersebut memakai token read-only (`AI_DOCS_KIT_TOKEN`).
+Contoh-contoh tersebut sudah menunjuk ke `bagasriatmaputera/ai-docs-kit#v0.3.0`. Naikkan tag hanya setelah versi barunya diuji. Jika repo kit privat, contoh-contoh tersebut memakai token read-only (`AI_DOCS_KIT_TOKEN`).
 
 Untuk project lama dengan dokumentasi besar, mulai tanpa `--strict`. Turunkan error `size` bertahap lewat pemangkasan (`prompt prune`), atau longgarkan sementara batasnya di `project-config.md`.
 
